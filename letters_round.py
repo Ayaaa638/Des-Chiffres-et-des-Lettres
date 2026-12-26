@@ -1,2 +1,2 @@
-#test de syncro
-for i in range 
+
+import random
