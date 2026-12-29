@@ -4,6 +4,7 @@ ERROR_MESSAGE_EMPTY = "Your expression can't be empty."
 ERROR_MESSAGE_INVALID = "You entered a wrong expression, make sure that the entered numbers are in the random generated list and check your operators."
 ERROR_MESSAGE_OVERUSED = "You can't write a number multiple times."
 ERROR_MESSAGE_DIVISION_NOT_EXACT = "You can't divide numbers that don't give an exact result."
+ERROR_MESSAGE_LETTERS_NOT_ALLOWED = "You can't enter letters."
 
 def target():
     target = random.randint(100,999)
@@ -37,10 +38,11 @@ def check_expression(operation, operators, selection):
     """   
     for ch in operation :
         print(ch)
-        if (ch.isdigit() and int(ch) not in selection) or (ch not in operators and not ch.isdigit()):
+        if (ch.isdigit() and int(ch) not in selection) or (ch not in operators and not ch.isdigit()) :
             raise ValueError(ERROR_MESSAGE_INVALID)
         if ch.isdigit() and operation.count(ch) > selection.count(int(ch)):
             raise ValueError(ERROR_MESSAGE_OVERUSED)
+        
 
 def read_and_parse_operation(operation, operators, entered_numbers, constructed_number):
     for ch in operation:
@@ -55,9 +57,14 @@ def read_and_parse_operation(operation, operators, entered_numbers, constructed_
             if constructed_number != "":
                 entered_numbers.append(constructed_number)
                 constructed_number = ""
-        elif constructed_number != "":
-                entered_numbers.append(constructed_number)
-                constructed_number = ""
+        else:
+            raise ValueError(ERROR_MESSAGE_LETTERS_NOT_ALLOWED)
+    if constructed_number != "":
+        entered_numbers.append(constructed_number)
+        constructed_number = ""
+   
+        
+
 
     check_expression(entered_numbers, operators, selection)
 
