@@ -18,4 +18,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-#A FAIRE : faire afficher les phrases au debut, rajouter tt les strings, faire les bonus, vérifier que tout marche 
+#A FAIRE : faire afficher les phrases au debut, rajouter tt les strings, faire les bonus, BIEN RELIRE LES CONSIGNES, vérifier que tout marche 
