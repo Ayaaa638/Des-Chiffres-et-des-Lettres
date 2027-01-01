@@ -1,5 +1,5 @@
 import random
-#A RAJOUTER : tt les ecritures, docstring et ajouter bienvenue vici les regles 
+
 ERROR_MESSAGE_EMPTY = "Your expression can't be empty."
 ERROR_MESSAGE_INVALID = "You entered a wrong expression, make sure that the entered numbers are in the random generated list and check your operators."
 ERROR_MESSAGE_OVERUSED = "You can't write a number multiple times."
@@ -33,12 +33,13 @@ def check_user_expression(operation):
             print(ch)
             if ch not in allowed_characters:
                 raise ValueError(ERROR_MESSAGE_CHARACTERS_NOT_ALLOWED)
-            if (ch.isdigit() and int(ch) not in selection) or (ch not in operators and not ch.isdigit()):
-                raise ValueError(ERROR_MESSAGE_INVALID)
-            if ch.isdigit() and operation.count(ch) > selection.count(int(ch)):
-                raise ValueError(ERROR_MESSAGE_OVERUSED)
     
-
+def check_expression(entered_numbers,operators):
+    for ch in entered_numbers:
+        if (ch.isdigit() and int(ch) not in selection) or (ch not in operators and not ch.isdigit()):
+            raise ValueError(ERROR_MESSAGE_INVALID)
+        if ch.isdigit() and entered_numbers.count(ch) > selection.count(int(ch)):
+            raise ValueError(ERROR_MESSAGE_OVERUSED)
 
 def read_and_parse_operation(operation, operators, entered_numbers, constructed_number):
     for ch in operation:
@@ -56,6 +57,8 @@ def read_and_parse_operation(operation, operators, entered_numbers, constructed_
     if constructed_number != "":
         entered_numbers.append(constructed_number)
         constructed_number = ""
+        
+    check_expression(entered_numbers, operators)
 
     
 
@@ -148,3 +151,5 @@ try:
     print("Your score is: ", score)
 except ValueError as error:
     print(error)
+
+
