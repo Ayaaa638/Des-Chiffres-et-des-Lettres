@@ -1,5 +1,7 @@
 import random
 
+from letters_round import score
+
 ERROR_MESSAGE_EMPTY = "Your expression can't be empty."
 ERROR_MESSAGE_INVALID = "You entered a wrong expression, make sure that the entered numbers are in the random generated list and check your operators."
 ERROR_MESSAGE_OVERUSED = "You can't write a number multiple times."
@@ -57,7 +59,7 @@ def read_and_parse_operation(operation, operators, entered_numbers, constructed_
     if constructed_number != "":
         entered_numbers.append(constructed_number)
         constructed_number = ""
-        
+
     check_expression(entered_numbers, operators)
 
     
@@ -139,17 +141,16 @@ def difference_real_target_result(real_target, result):
 
 #A5   
 def compute_score(real_target, result):
-    score = 100 - (abs(real_target - result)//10)
-    return score 
+    s = 100 - (abs(real_target - result)//10)
+    return s 
     
-     
-try:
-    result=operation(selection)
-    print(result)
-    difference_real_target_result(real_target, result)
-    score = compute_score(real_target, result)
-    print("Your score is: ", score)
-except ValueError as error:
-    print(error)
-
-
+def numbers_round():
+    try:
+        result=operation(selection)
+        print(result)
+        difference_real_target_result(real_target, result)
+        s = compute_score(real_target, result)
+        print("Your score is: ", s)
+    except ValueError as error:
+        print(error)
+    
